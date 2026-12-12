@@ -1,1926 +1,1084 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CycleXDeals — Buy. Ride. Sell.</title>
-
-<style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-    font-family:Arial,Helvetica,sans-serif;
-}
-
-:root{
-    --green:#16a34a;
-    --dark-green:#087f3d;
-    --light-green:#dcfce7;
-    --dark:#111827;
-    --gray:#6b7280;
-    --light:#f3f4f6;
-    --white:#fff;
-    --red:#ef4444;
-}
-
-body{
-    background:#f5f7f6;
-    color:var(--dark);
-}
-
-header{
-    background:white;
-    border-bottom:1px solid #e5e7eb;
-    position:sticky;
-    top:0;
-    z-index:100;
-}
-
-.navbar{
-    max-width:1200px;
-    margin:auto;
-    height:70px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 20px;
-}
-
-.logo{
-    font-size:25px;
-    font-weight:800;
-    color:var(--green);
-}
-
-.logo span{
-    color:var(--dark);
-}
-
-nav{
-    display:flex;
-    gap:10px;
-    align-items:center;
-}
-
-nav button{
-    border:none;
-    background:transparent;
-    padding:10px 14px;
-    cursor:pointer;
-    font-weight:600;
-    border-radius:8px;
-}
-
-nav button:hover{
-    background:var(--light-green);
-}
-
-.sell-nav{
-    background:var(--green)!important;
-    color:white;
-}
-
-.hero{
-    background:linear-gradient(135deg,#064e2b,#16a34a);
-    color:white;
-    padding:70px 20px;
-}
-
-.hero-content{
-    max-width:1200px;
-    margin:auto;
-}
-
-.hero h1{
-    font-size:clamp(38px,6vw,65px);
-    margin-bottom:12px;
-}
-
-.hero p{
-    font-size:20px;
-    opacity:.9;
-    margin-bottom:30px;
-}
-
-.search-box{
-    max-width:700px;
-    display:flex;
-    background:white;
-    border-radius:12px;
-    overflow:hidden;
-}
-
-.search-box input{
-    flex:1;
-    border:none;
-    padding:17px;
-    font-size:16px;
-    outline:none;
-}
-
-.search-box button{
-    border:none;
-    background:#111827;
-    color:white;
-    padding:0 25px;
-    cursor:pointer;
-}
-
-main{
-    max-width:1200px;
-    margin:auto;
-    padding:40px 20px;
-}
-
-.section-title{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-}
-
-.section-title h2{
-    font-size:28px;
-}
-
-.categories{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:15px;
-    margin-bottom:45px;
-}
-
-.category{
-    background:white;
-    border:1px solid #e5e7eb;
-    padding:22px 10px;
-    text-align:center;
-    border-radius:14px;
-    cursor:pointer;
-    transition:.2s;
-    font-weight:700;
-}
-
-.category:hover,
-.category.active{
-    background:var(--light-green);
-    border-color:var(--green);
-    transform:translateY(-2px);
-}
-
-.category-icon{
-    font-size:35px;
-    margin-bottom:8px;
-}
-
-.filters{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-bottom:25px;
-}
-
-.filters select{
-    padding:11px;
-    border:1px solid #d1d5db;
-    border-radius:8px;
-    background:white;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-}
-
-.card{
-    background:white;
-    border-radius:15px;
-    overflow:hidden;
-    border:1px solid #e5e7eb;
-    transition:.2s;
-    position:relative;
-}
-
-.card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-}
-
-.bike-image{
-    height:210px;
-    background:linear-gradient(135deg,#e5e7eb,#f9fafb);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:90px;
-}
-
-.favorite{
-    position:absolute;
-    right:12px;
-    top:12px;
-    background:white;
-    border:none;
-    width:38px;
-    height:38px;
-    border-radius:50%;
-    cursor:pointer;
-    font-size:20px;
-    box-shadow:0 2px 8px rgba(0,0,0,.15);
-}
-
-.favorite.active{
-    color:var(--red);
-}
-
-.card-body{
-    padding:18px;
-}
-
-.card-body h3{
-    margin-bottom:7px;
-}
-
-.price{
-    color:var(--green);
-    font-size:22px;
-    font-weight:800;
-    margin:10px 0;
-}
-
-.details{
-    color:var(--gray);
-    font-size:14px;
-    line-height:1.7;
-}
-
-.location{
-    margin-top:10px;
-    font-size:14px;
-    color:var(--gray);
-}
-
-.view-button{
-    width:100%;
-    margin-top:15px;
-    padding:11px;
-    border:none;
-    background:var(--dark);
-    color:white;
-    border-radius:8px;
-    cursor:pointer;
-    font-weight:600;
-}
-
-.view-button:hover{
-    background:var(--green);
-}
-
-.sell-section{
-    display:none;
-    max-width:750px;
-    margin:20px auto;
-    background:white;
-    padding:30px;
-    border-radius:15px;
-    border:1px solid #e5e7eb;
-}
-
-.sell-section h2{
-    margin-bottom:25px;
-}
-
-.form-group{
-    margin-bottom:18px;
-}
-
-.form-group label{
-    display:block;
-    margin-bottom:7px;
-    font-weight:600;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea{
-    width:100%;
-    padding:12px;
-    border:1px solid #d1d5db;
-    border-radius:8px;
-    font-size:15px;
-}
-
-.form-group textarea{
-    min-height:110px;
-    resize:vertical;
-}
-
-.catalog-search{
-    margin-bottom:8px;
-}
-
-.catalog-search input{
-    width:100%;
-    padding:11px 12px;
-    border:1px solid #d1d5db;
-    border-radius:8px;
-    font-size:14px;
-    outline:none;
-}
-
-.catalog-search input:focus{
-    border-color:var(--green);
-}
-
-.catalog-select{
-    width:100%;
-    padding:12px;
-    border:1px solid #d1d5db;
-    border-radius:8px;
-    background:white;
-    font-size:15px;
-}
-
-.catalog-select:disabled{
-    background:#f3f4f6;
-    color:#9ca3af;
-}
-
-.catalog-help{
-    font-size:12px;
-    color:#6b7280;
-    margin-top:6px;
-}
-
-.ev-note{
-    background:#ecfdf5;
-    border:1px solid #bbf7d0;
-    padding:12px;
-    border-radius:9px;
-    margin-bottom:18px;
-    font-size:13px;
-    color:#166534;
-}
-
-.submit-button{
-    width:100%;
-    padding:14px;
-    border:none;
-    background:var(--green);
-    color:white;
-    font-size:16px;
-    font-weight:700;
-    border-radius:8px;
-    cursor:pointer;
-}
-
-.submit-button:hover{
-    background:var(--dark-green);
-}
-
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.65);
-    z-index:500;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-}
-
-.modal-content{
-    background:white;
-    width:100%;
-    max-width:550px;
-    max-height:90vh;
-    overflow-y:auto;
-    border-radius:15px;
-    padding:30px;
-    position:relative;
-}
-
-.close{
-    position:absolute;
-    right:18px;
-    top:14px;
-    border:none;
-    background:none;
-    font-size:28px;
-    cursor:pointer;
-}
-
-.modal-price{
-    color:var(--green);
-    font-size:28px;
-    font-weight:800;
-    margin:15px 0;
-}
-
-.contact-button{
-    width:100%;
-    padding:14px;
-    border:none;
-    background:var(--green);
-    color:white;
-    border-radius:8px;
-    margin-top:20px;
-    cursor:pointer;
-    font-size:16px;
-    font-weight:700;
-}
-
-.message-box{
-    background:#f3f4f6;
-    border-radius:10px;
-    padding:12px;
-    max-height:280px;
-    overflow-y:auto;
-    margin:15px 0;
-    min-height:120px;
-}
-
-.msg{
-    background:#e5e7eb;
-    padding:10px 12px;
-    border-radius:10px;
-    margin-bottom:8px;
-    width:fit-content;
-    max-width:85%;
-}
-
-.msg.me{
-    background:var(--light-green);
-    margin-left:auto;
-}
-
-footer{
-    background:#111827;
-    color:white;
-    padding:40px 20px;
-    margin-top:50px;
-}
-
-.footer-content{
-    max-width:1200px;
-    margin:auto;
-    display:flex;
-    justify-content:space-between;
-    gap:30px;
-}
-
-.footer-content p{
-    color:#9ca3af;
-    margin-top:8px;
-}
-
-@media(max-width:800px){
-
-    .grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .categories{
-        grid-template-columns:repeat(3,1fr);
-    }
-}
-
-@media(max-width:550px){
-
-    .navbar{
-        height:auto;
-        padding:15px;
-        flex-direction:column;
-        gap:10px;
-    }
-
-    nav{
-        width:100%;
-        justify-content:center;
-    }
-
-    .hero{
-        padding:45px 20px;
-    }
-
-    .grid{
-        grid-template-columns:1fr;
-    }
-
-    .categories{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .footer-content{
-        flex-direction:column;
-    }
-}
-
-
-/* V2 ACCOUNT + LOCATION + MANAGEMENT */
-.auth-button{border:1px solid #d1d5db!important;background:white!important;color:#111827!important}
-.auth-button.logged-in{background:var(--light-green)!important;border-color:#86efac!important;color:#166534!important}
-.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;margin-left:4px}
-.profile-pill{font-size:13px;color:#374151;font-weight:700;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.manage-row{display:flex;gap:8px;margin-top:10px}
-.manage-btn{flex:1;padding:9px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer;font-weight:700}
-.manage-btn.delete{color:#b91c1c;border-color:#fecaca;background:#fff5f5}
-.manage-btn.edit{color:#166534;border-color:#bbf7d0;background:#f0fdf4}
-.auth-tabs{display:flex;gap:8px;margin-bottom:18px}.auth-tab{flex:1;border:1px solid #d1d5db;background:#f9fafb;padding:10px;border-radius:8px;cursor:pointer;font-weight:700}.auth-tab.active{background:var(--light-green);border-color:#86efac;color:#166534}
-.auth-status{padding:10px;border-radius:8px;background:#f3f4f6;color:#374151;font-size:13px;margin-bottom:12px;display:none}.auth-status.show{display:block}
-.user-info-box{background:#f9fafb;border:1px solid #e5e7eb;padding:12px;border-radius:10px;margin-bottom:16px}
-.messages-list{max-height:430px;overflow:auto}.message-thread{padding:12px;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer}.message-thread:hover{border-color:#86efac;background:#f0fdf4}.unread-dot{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block;margin-left:7px}
-@media(max-width:550px){.location-grid{grid-template-columns:1fr}.manage-row{flex-direction:column}.profile-pill{display:none}}
-
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="navbar">
-
-<div class="logo">
-CycleX<span>Deals</span>
-</div>
-
-<nav>
-
-<button onclick="showHome()">Home</button>
-
-<button onclick="scrollToListings()">Browse</button>
-
-<button onclick="showMessages()">💬 Messages <span id="navUnread" class="nav-badge" style="display:none">0</span></button>
-
-<button id="accountButton" class="auth-button" onclick="openAuth()">👤 Log in</button>
-
-<button class="sell-nav" onclick="showSell()">
-+ Sell Cycle
-</button>
-
-</nav>
-
-</div>
-</header>
-
-
-<section class="hero">
-
-<div class="hero-content">
-
-<h1>Buy. Ride. Sell.</h1>
-
-<p>India's marketplace made for cyclists.</p>
-
-<div class="search-box">
-
-<input
-id="searchInput"
-type="search"
-placeholder="Search cycles, brands or models..."
-oninput="searchBikes()"
->
-
-<button onclick="searchBikes()">🔍 Search</button>
-
-</div>
-
-</div>
-
-</section>
-
-
-<main>
-
-<section id="listingSection">
-
-<div class="section-title">
-<h2>Browse Categories</h2>
-</div>
-
-
-<div class="categories">
-
-<div class="category active"
-onclick="filterCategory('All',this)">
-<div class="category-icon">🚲</div>
-All
-</div>
-
-<div class="category"
-onclick="filterCategory('MTB',this)">
-<div class="category-icon">⛰️</div>
-MTB
-</div>
-
-<div class="category"
-onclick="filterCategory('E-Bike',this)">
-<div class="category-icon">⚡</div>
-E-Bikes
-</div>
-
-<div class="category"
-onclick="filterCategory('Road',this)">
-<div class="category-icon">🏁</div>
-Road
-</div>
-
-<div class="category"
-onclick="filterCategory('Kids',this)">
-<div class="category-icon">🧒</div>
-Kids
-</div>
-
-</div>
-
-
-<div class="filters">
-
-<select id="conditionFilter" onchange="applyFilters()">
-<option value="All">All Conditions</option>
-<option value="New">New</option>
-<option value="Used">Used</option>
-</select>
-
-<select id="priceFilter" onchange="applyFilters()">
-<option value="All">Any Price</option>
-<option value="10000">Under ₹10,000</option>
-<option value="20000">Under ₹20,000</option>
-<option value="50000">Under ₹50,000</option>
-<option value="100000">Under ₹1,00,000</option>
-<option value="200000">Under ₹2,00,000</option>
-</select>
-
-<select id="locationStateFilter" onchange="populateBrowseCities();applyFilters()">
-<option value="All">All India — State/UT</option>
-</select>
-
-<select id="locationCityFilter" onchange="applyFilters()" disabled>
-<option value="All">All cities</option>
-</select>
-
-</div>
-
-
-<div id="bikeGrid" class="grid"></div>
-
-</section>
-
-
-<section id="sellSection" class="sell-section">
-
-<h2>🚲 Sell Your Cycle</h2>
-
-<div class="ev-note">
-⚡ Selling an electric cycle? Choose an EV brand below and the model list will automatically show only models from that brand.
-</div>
-
-
-<input type="hidden" id="editingListingId" value="">
-<form onsubmit="addBike(event)">
-
-
-<div class="form-group">
-
-<label>Brand</label>
-
-<div class="catalog-search">
-
-<input
-id="brandSearch"
-type="search"
-placeholder="🔎 Search Indian cycle or EV brand..."
-oninput="filterBrandOptions()"
->
-
-</div>
-
-
-<select
-id="brand"
-class="catalog-select"
-required
-onchange="updateModelOptions()"
->
-
-<option value="">Select a brand</option>
-
-</select>
-
-<div class="catalog-help">
-Only brands included in the CycleXDeals India catalog can be selected.
-</div>
-
-</div>
-
-
-<div class="form-group">
-
-<label>Model</label>
-
-<div class="catalog-search">
-
-<input
-id="modelSearch"
-type="search"
-placeholder="🔎 Search model..."
-oninput="filterModelOptions()"
-disabled
->
-
-</div>
-
-
-<select
-id="model"
-class="catalog-select"
-required
-disabled
->
-
-<option value="">Select a brand first</option>
-
-</select>
-
-<div class="catalog-help">
-Models automatically change when you select a brand.
-</div>
-
-</div>
-
-
-<div class="form-group">
-
-<label>Category</label>
-
-<select id="category" required>
-
-<option value="MTB">MTB</option>
-<option value="Road">Road</option>
-<option value="Hybrid">Hybrid</option>
-<option value="Kids">Kids</option>
-<option value="E-Bike">⚡ E-Bike / EV Cycle</option>
-
-</select>
-
-</div>
-
-
-<div class="form-group">
-
-<label>Condition</label>
-
-<select id="condition" required>
-
-<option value="Used">Used</option>
-<option value="New">New</option>
-
-</select>
-
-</div>
-
-
-<div class="form-group">
-
-<label>Selling Price (₹)</label>
-
-<input
-id="price"
-type="number"
-min="1"
-required
-placeholder="15000"
->
-
-</div>
-
-
-<div class="form-group">
-
-<label>Location in India</label>
-
-<div class="location-grid">
-<select id="listingState" required onchange="populateListingCities()">
-<option value="">Select state / UT</option>
-</select>
-
-<select id="listingCity" required disabled>
-<option value="">Select state first</option>
-</select>
-</div>
-
-<div class="catalog-help">Only Indian states and Union Territories are available.</div>
-
-</div>
-
-
-<div class="form-group">
-
-<label>Details</label>
-
-<textarea
-id="details"
-placeholder="Tell buyers about your cycle..."
-></textarea>
-
-</div>
-
-
-<button id="publishButton" class="submit-button" type="submit">
-🚲 Publish Listing
-</button>
-
-</form>
-
-</section>
-
-</main>
-
-
-<div id="bikeModal" class="modal">
-
-<div class="modal-content">
-
-<button class="close" onclick="closeModal()">×</button>
-
-<div id="modalContent"></div>
-
-</div>
-
-</div>
-
-
-
-<!-- AUTH MODAL -->
-<div id="authModal" class="modal">
-<div class="modal-content">
-<button class="close" onclick="closeAuth()">×</button>
-<h2 id="authTitle">👤 Log in to CycleXDeals</h2>
-<p style="color:#6b7280;margin:8px 0 18px">Create an account to sell cycles and talk to sellers.</p>
-<div class="auth-tabs">
-<button id="loginTab" class="auth-tab active" onclick="setAuthMode('login')">Log in</button>
-<button id="signupTab" class="auth-tab" onclick="setAuthMode('signup')">Sign up</button>
-</div>
-<div id="authStatus" class="auth-status"></div>
-<form id="authForm" onsubmit="submitAuth(event)">
-<div class="form-group" id="displayNameGroup" style="display:none">
-<label>Display name</label>
-<input id="authDisplayName" placeholder="Your name">
-</div>
-<div class="form-group">
-<label>Email</label>
-<input id="authEmail" type="email" required placeholder="you@example.com">
-</div>
-<div class="form-group">
-<label>Password</label>
-<input id="authPassword" type="password" minlength="6" required placeholder="At least 6 characters">
-</div>
-<button class="submit-button" type="submit" id="authSubmitButton">Log in</button>
-</form>
-</div>
-</div>
-
-<!-- MESSAGES MODAL -->
-<div id="messagesModal" class="modal">
-<div class="modal-content">
-<button class="close" onclick="closeMessages()">×</button>
-<h2>💬 Messages</h2>
-<p style="color:#6b7280;margin:8px 0 15px">Your real buyer/seller conversations.</p>
-<div id="messagesList" class="messages-list"><p style="color:#6b7280">Log in to see your messages.</p></div>
-</div>
-</div>
-
-<footer>
-
-<div class="footer-content">
-
-<div>
-
-<h2>CycleXDeals 🚲</h2>
-
-<p>Buy. Ride. Sell.</p>
-
-</div>
-
-<div>
-
-<p>A marketplace made for cyclists.</p>
-
-<p>© 2026 CycleXDeals</p>
-
-</div>
-
-</div>
-
-</footer>
-
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-/* =========================================================
-   CYCLEXDEALS V2 — SUPABASE
-   Real accounts, shared listings, messages + notifications
-========================================================= */
-
-const SUPABASE_URL = "https://evxudicnpvxmspzampcj.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2NqJGbJUd4VWZ7z8_rU6QA_S8NmZkPz";
-
-const { createClient } = window.supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-let currentUser = null;
-let currentProfile = null;
-let currentCategory = "All";
-let currentSellerBike = null;
-let currentChat = null;
-let messageChannel = null;
-let notificationChannel = null;
-let authMode = "login";
-
-/* =========================================================
-   INDIA STATES / UTs + MAJOR CITIES
-========================================================= */
-const INDIA_LOCATIONS = {
-"Andhra Pradesh":["Visakhapatnam","Vijayawada","Guntur","Tirupati","Nellore","Kurnool","Rajahmundry"],
-"Arunachal Pradesh":["Itanagar","Naharlagun","Pasighat","Tawang"],
-"Assam":["Guwahati","Dibrugarh","Silchar","Jorhat","Tezpur"],
-"Bihar":["Patna","Gaya","Bhagalpur","Muzaffarpur","Darbhanga"],
-"Chhattisgarh":["Raipur","Bhilai","Bilaspur","Korba","Durg"],
-"Goa":["Panaji","Margao","Vasco da Gama","Mapusa"],
-"Gujarat":["Ahmedabad","Surat","Vadodara","Rajkot","Gandhinagar","Bhavnagar","Jamnagar"],
-"Haryana":["Gurugram","Faridabad","Panipat","Ambala","Hisar","Karnal"],
-"Himachal Pradesh":["Shimla","Dharamshala","Mandi","Solan","Baddi"],
-"Jharkhand":["Ranchi","Jamshedpur","Dhanbad","Bokaro","Deoghar"],
-"Karnataka":["Bengaluru","Mysuru","Mangaluru","Hubballi","Belagavi","Shivamogga","Tumakuru","Udupi"],
-"Kerala":["Thiruvananthapuram","Kochi","Kozhikode","Thrissur","Kannur","Kollam","Alappuzha"],
-"Madhya Pradesh":["Bhopal","Indore","Jabalpur","Gwalior","Ujjain","Sagar"],
-"Maharashtra":["Mumbai","Pune","Nagpur","Nashik","Aurangabad","Navi Mumbai","Thane","Kolhapur","Nanded"],
-"Manipur":["Imphal","Thoubal","Bishnupur"],
-"Meghalaya":["Shillong","Tura","Jowai"],
-"Mizoram":["Aizawl","Lunglei","Champhai"],"Nagaland":["Kohima","Dimapur","Mokokchung"],
-"Odisha":["Bhubaneswar","Cuttack","Rourkela","Puri","Sambalpur","Berhampur"],
-"Punjab":["Ludhiana","Amritsar","Jalandhar","Patiala","Bathinda","Mohali"],
-"Rajasthan":["Jaipur","Jodhpur","Udaipur","Kota","Ajmer","Bikaner","Alwar"],
-"Sikkim":["Gangtok","Namchi","Gyalshing"],
-"Tamil Nadu":["Chennai","Coimbatore","Madurai","Tiruchirappalli","Salem","Tirunelveli","Erode","Vellore"],
-"Telangana":["Hyderabad","Warangal","Nizamabad","Karimnagar","Khammam"],
-"Tripura":["Agartala","Udaipur","Dharmanagar"],
-"Uttar Pradesh":["Lucknow","Noida","Ghaziabad","Kanpur","Agra","Varanasi","Prayagraj","Meerut","Gorakhpur","Bareilly"],
-"Uttarakhand":["Dehradun","Haridwar","Rishikesh","Haldwani","Nainital","Roorkee"],
-"West Bengal":["Kolkata","Howrah","Siliguri","Durgapur","Asansol","Darjeeling"],
-"Andaman and Nicobar Islands":["Port Blair"],
-"Chandigarh":["Chandigarh"],
-"Dadra and Nagar Haveli and Daman and Diu":["Daman","Diu","Silvassa"],
-"Delhi":["New Delhi","Delhi"],
-"Jammu and Kashmir":["Srinagar","Jammu","Anantnag","Baramulla"],
-"Ladakh":["Leh","Kargil"],
-"Lakshadweep":["Kavaratti","Agatti"],
-"Puducherry":["Puducherry","Karaikal","Yanam","Mahe"]
-};
-
-/* Keep the user's current brand/model catalog. */
-const bikeCatalog = [
-
-/* PREMIUM */
-
-{
-brand:"Trek",
-models:[
-"Madone",
-"Domane",
-"Émonda",
-"Checkpoint",
-"Marlin",
-"Fuel EX",
-"Roscoe",
-"FX"
-]
-},
-
-{
-brand:"Specialized",
-models:[
-"S-Works Tarmac",
-"Tarmac",
-"Roubaix",
-"Aethos",
-"Allez",
-"Stumpjumper",
-"Epic",
-"Sirrus"
-]
-},
-
-{
-brand:"Cannondale",
-models:[
-"SuperSix EVO",
-"CAAD13",
-"CAAD Optimo",
-"Synapse",
-"Topstone",
-"Trail",
-"Quick"
-]
-},
-
-{
-brand:"Giant",
-models:[
-"TCR",
-"Propel",
-"Defy",
-"Contend AR",
-"Revolt",
-"Trance",
-"Talon",
-"Escape"
-]
-},
-
-{
-brand:"Scott",
-models:[
-"Addict",
-"Foil",
-"Speedster",
-"Scale",
-"Spark",
-"Aspect",
-"Sub Cross"
-]
-},
-
-{
-brand:"Merida",
-models:[
-"Scultura",
-"Reacto",
-"Silex",
-"Big Nine",
-"Big Trail",
-"Big Seven",
-"Crossway"
-]
-},
-
-{
-brand:"Orbea",
-models:[
-"Orca",
-"Avant",
-"Terra",
-"Alma",
-"Occam",
-"Oiz",
-"Onna"
-]
-},
-
-{
-brand:"Polygon",
-models:[
-"Strattos",
-"Heist",
-"Xtrada",
-"Siskiu",
-"Cascade"
-]
-},
-
-{
-brand:"GT",
-models:[
-"Avalanche",
-"Aggressor",
-"Zaskar",
-"Grade",
-"Transeo"
-]
-},
-
-{
-brand:"Marin",
-models:[
-"Bobcat Trail",
-"San Quentin",
-"Team Marin",
-"Nicasio",
-"Gestalt"
-]
-},
-
-/* INDIA REGULAR */
-
-{
-brand:"Firefox",
-models:[
-"Tremor X",
-"Bad Attitude",
-"Road Runner",
-"Road Runner Pro",
-"Flip Flop",
-"Prism"
-]
-},
-
-{
-brand:"Montra",
-models:[
-"Madrock",
-"Helicon",
-"Backbeat",
-"Trance Pro",
-"Unplugged",
-"Jazz"
-]
-},
-
-{
-brand:"Ninety One",
-models:[
-"Drago",
-"Trooper",
-"Viper",
-"Shadowfax",
-"Meraki",
-"Revolt",
-"Meraki 27.5T Alloy"
-]
-},
-
-{
-brand:"Schnell",
-models:[
-"Holts",
-"Proxima",
-"Ferrara",
-"Khan",
-"Mountain Force"
-]
-},
-
-{
-brand:"Hero Cycles",
-models:[
-"Sprint",
-"Urban",
-"Octane",
-"Ranger",
-"Next"
-]
-},
-
-{
-brand:"Hercules",
-models:[
-"Roadeo A275",
-"Roadeo A50",
-"Roadeo A100",
-"Roadeo Turner",
-"Roadeo Hank"
-]
-},
-
-{
-brand:"Leader",
-models:[
-"Scout",
-"Beast",
-"Beast 27.5",
-"Xtreme",
-"Roadstunner",
-"Urban"
-]
-},
-
-{
-brand:"Urban Terrain",
-models:[
-"UT1000",
-"UT2000",
-"UT3000",
-"Galaxy",
-"Ranger",
-"Bolt"
-]
-},
-
-{
-brand:"Mach City",
-models:[
-"iBike",
-"Munich",
-"Munich 21",
-"iBike Single Speed"
-]
-},
-
-{
-brand:"Cradiac",
-models:[
-"Alpha",
-"Gunfire",
-"Xplorer",
-"Storm",
-"Roar",
-"Transformer"
-]
-},
-
-{
-brand:"Cosmic",
-models:[
-"Troy",
-"Ranger",
-"Flash",
-"Triumph",
-"Butterfly"
-]
-},
-
-/* DECATHLON */
-
-{
-brand:"Rockrider",
-models:[
-"ST20",
-"ST30",
-"ST50",
-"ST100",
-"ST120",
-"Explore 30",
-"Explore 40",
-"Explore 50"
-]
-},
-
-{
-brand:"Triban",
-models:[
-"RC100 Flat Bar",
-"RC100 Drop Bar",
-"RC120",
-"RC500",
-"RC520"
-]
-},
-
-{
-brand:"Riverside",
-models:[
-"Riverside 120",
-"Riverside 500",
-"Riverside 900"
-]
-},
-
-{
-brand:"Van Rysel",
-models:[
-"EDR AF105",
-"EDR CF",
-"RCR",
-"RCR Pro"
-]
-},
-
-{
-brand:"B'Twin",
-models:[
-"My Bike",
-"Rockrider ST20",
-"Rockrider ST50",
-"Riverside 100",
-"Runride 100"
-]
-},
-
-/* =====================================================
-   ⚡ ELECTRIC / EV BRANDS
-===================================================== */
-
-{
-brand:"EMotorad ⚡",
-models:[
-"Viper",
-"Doodle Pro",
-"Doodle",
-"T-Rex Air",
-"T-Rex Pro",
-"T-Rex+ V3",
-"ST-X",
-"Legend 07 MSD Edition",
-"X3",
-"X2",
-"X1",
-"Ranger",
-"Dope",
-"EMX",
-"Neo"
-]
-},
-
-{
-brand:"Hero Lectro ⚡",
-models:[
-"H5",
-"H3",
-"Y3",
-"H7",
-"H4",
-"F6i",
-"Essentia",
-"Essentia SST",
-"Glide SST",
-"Glide Lady",
-"Glide Unisex",
-"E-Zephyr SST",
-"E-Zyhpr",
-"C5X",
-"WINN",
-"WINN-X",
-"Muv-E"
-]
-},
-
-{
-brand:"Toutche ⚡",
-models:[
-"Heileo H100",
-"Heileo H200",
-"Heileo M100",
-"Heileo M200"
-]
-},
-
-{
-brand:"Ninety One ⚡",
-models:[
-"Meraki 27.5T Alloy 13Ah 7S",
-"Wynd 27.5T 7.8Ah"
-]
-},
-
-{
-brand:"Motovolt ⚡",
-models:[
-"Hum",
-"Kivo Easy",
-"Kivo",
-"Kivo 24",
-"Urbn e-Bike"
-]
-},
-
-{
-brand:"Nexzu ⚡",
-models:[
-"Roadlark",
-"Roadlark Cargo",
-"Roadlark Cargo Plus",
-"Bazinga",
-"Rompus Plus",
-"Stormboy",
-"Stormrider"
-]
-},
-
-{
-brand:"SVITCH ⚡",
-models:[
-"Brorix",
-"Velono",
-"Velono EX",
-"Elegon",
-"Elegon EX",
-"NXE",
-"ELE",
-"MXE",
-"LITE XE",
-"XE",
-"XE+",
-"RFF",
-"CSR 762"
-]
-}
-
-];
-
-/* =========================================================
-   HELPERS
-========================================================= */
-function escapeHTML(value){
-    return String(value ?? "")
-        .replaceAll("&","&amp;")
-        .replaceAll("<","&lt;")
-        .replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;")
-        .replaceAll("'","&#039;");
-}
-
-function showStatus(text, type="info"){
-    const el=document.getElementById("authStatus");
-    if(!el)return;
-    el.textContent=text;
-    el.style.background=type==="error"?"#fef2f2":type==="success"?"#f0fdf4":"#f3f4f6";
-    el.style.color=type==="error"?"#991b1b":type==="success"?"#166534":"#374151";
-    el.classList.add("show");
-}
-
-function clearStatus(){
-    document.getElementById("authStatus")?.classList.remove("show");
-}
-
-function showAuth(){
-    clearStatus();
-    document.getElementById("authModal").style.display="flex";
-}
-
-function openAuth(){
-    if(currentUser){
-        const name=currentProfile?.display_name||currentProfile?.username||currentUser.email;
-        if(confirm(`You're signed in as ${name}.\n\nPress OK to log out.`)) logout();
-        return;
-    }
-    setAuthMode("login");
-    showAuth();
-}
-
-function closeAuth(){
-    document.getElementById("authModal").style.display="none";
-}
-
-function setAuthMode(mode){
-    authMode=mode;
-    document.getElementById("loginTab").classList.toggle("active",mode==="login");
-    document.getElementById("signupTab").classList.toggle("active",mode==="signup");
-    document.getElementById("displayNameGroup").style.display=mode==="signup"?"block":"none";
-    document.getElementById("authTitle").textContent=mode==="signup"?"👤 Create your CycleXDeals account":"👤 Log in to CycleXDeals";
-    document.getElementById("authSubmitButton").textContent=mode==="signup"?"Create Account":"Log in";
-    clearStatus();
-}
-
-async function submitAuth(event){
-    event.preventDefault();
-    const email=document.getElementById("authEmail").value.trim();
-    const password=document.getElementById("authPassword").value;
-    const displayName=document.getElementById("authDisplayName").value.trim();
-    const redirectTo=window.location.origin+window.location.pathname;
-    clearStatus();
-
-    if(authMode==="signup"){
-        const {data,error}=await db.auth.signUp({
-            email,password,
-            options:{
-                emailRedirectTo:redirectTo,
-                data:{display_name:displayName}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CycleXDeals India | Buy, Ride &amp; Sell Pre-Owned &amp; E-Bikes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            carbon: {
+              950: '#090A0D',
+              900: '#101218',
+              800: '#181B24',
+              700: '#232734',
+            },
+            volt: {
+              400: '#D4FF33',
+              500: '#BFEF1A',
             }
-        });
-        if(error){showStatus(error.message,"error");return;}
-        if(data.user){
-            await db.from("profiles").upsert({
-                id:data.user.id,
-                username:email.split("@")[0],
-                display_name:displayName||email.split("@")[0]
-            });
+          }
         }
-        showStatus("Account created. Check your email to confirm your account before logging in.","success");
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090A0D;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #101218; }
+    ::-webkit-scrollbar-thumb { background: #232734; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374151; }
+
+    /* Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: #232734;
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #D4FF33;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(212, 255, 51, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-volt-400 selection:text-carbon-950">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-carbon-950/85 backdrop-blur-md border-b border-carbon-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-volt-400 text-carbon-950 flex items-center justify-center font-display font-bold text-lg shadow-[0_0_20px_rgba(212,255,51,0.25)] group-hover:scale-105 transition">
+          CX
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl tracking-tight text-white">Cycle<span class="text-volt-400">X</span>Deals</span>
+          <span class="hidden sm:inline-block ml-2 text-[10px] font-semibold uppercase tracking-widest px-1.5 py-0.5 rounded bg-carbon-800 text-gray-400 border border-carbon-700">India</span>
+        </div>
+      </a>
+
+      <!-- Search Bar (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search EMotorad, Trek, Rockrider, frame size..."
+          oninput="applyFilters()"
+          class="w-full bg-carbon-900 border border-carbon-700 focus:border-volt-400 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-gray-500 outline-none transition"
+        />
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button onclick="openSavedDrawer()" class="relative px-3 py-2 rounded-xl bg-carbon-900 hover:bg-carbon-800 border border-carbon-700 text-sm font-medium text-gray-200 flex items-center gap-2 transition">
+          <svg class="w-4 h-4 text-volt-400" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"/>
+          </svg>
+          <span class="hidden sm:inline">Garage</span>
+          <span id="savedBadge" class="bg-carbon-700 text-volt-400 text-xs font-bold px-1.5 py-0.2 rounded-md">0</span>
+        </button>
+
+        <button onclick="openSellModal()" class="px-4 py-2 rounded-xl bg-volt-400 hover:bg-volt-500 text-carbon-950 font-semibold text-sm flex items-center gap-1.5 shadow-[0_0_20px_rgba(212,255,51,0.2)] transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Sell Bike</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="relative border-b border-carbon-800 bg-gradient-to-b from-carbon-900 to-carbon-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-carbon-800/90 border border-carbon-700 text-xs font-medium text-volt-400 mb-3">
+          <span class="w-2 h-2 rounded-full bg-volt-400 animate-pulse"></span>
+          Verified Rider-to-Rider Marketplace • Zero Commission
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+          Upgrade Your Ride. <br class="hidden sm:block" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-volt-400 to-emerald-300">Buy, Ride &amp; Sell Across India.</span>
+        </h1>
+        <p class="mt-3 text-gray-400 text-sm sm:text-base max-w-xl">
+          Discover inspected MTBs, road machines, and commuter e-bikes from EMotorad, Hero Lectro, Trek, and Rockrider in your city.
+        </p>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 w-full lg:w-auto">
+        <div class="bg-carbon-900/90 border border-carbon-800 rounded-2xl p-4 text-center">
+          <div id="statTotalBikes" class="font-display text-2xl font-bold text-white">8</div>
+          <div class="text-xs text-gray-400 mt-0.5">Active Deals</div>
+        </div>
+        <div class="bg-carbon-900/90 border border-carbon-800 rounded-2xl p-4 text-center">
+          <div class="font-display text-2xl font-bold text-volt-400">6 Cities</div>
+          <div class="text-xs text-gray-400 mt-0.5">Test Ride Hubs</div>
+        </div>
+        <div class="bg-carbon-900/90 border border-carbon-800 rounded-2xl p-4 text-center">
+          <div class="font-display text-2xl font-bold text-emerald-400">100%</div>
+          <div class="text-xs text-gray-400 mt-0.5">Direct Chat</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE SEARCH & CATEGORY PILLS -->
+  <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6">
+    <!-- Mobile Search -->
+    <div class="md:hidden mb-4 relative">
+      <input
+        id="mobileSearchInput"
+        type="text"
+        placeholder="Search brand, model, city..."
+        oninput="syncSearch(this.value)"
+        class="w-full bg-carbon-900 border border-carbon-700 focus:border-volt-400 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none"
+      />
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-carbon-800">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button data-cat="All" onclick="setCategory('All')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-volt-400 text-carbon-950 transition whitespace-nowrap">
+          All Bikes
+        </button>
+        <button data-cat="Electric" onclick="setCategory('Electric')" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium bg-carbon-900 text-gray-300 hover:bg-carbon-800 border border-carbon-800 transition whitespace-nowrap">
+          ⚡ Electric / E-Bikes
+        </button>
+        <button data-cat="MTB" onclick="setCategory('MTB')" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium bg-carbon-900 text-gray-300 hover:bg-carbon-800 border border-carbon-800 transition whitespace-nowrap">
+          🏔️ MTB
+        </button>
+        <button data-cat="Road" onclick="setCategory('Road')" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium bg-carbon-900 text-gray-300 hover:bg-carbon-800 border border-carbon-800 transition whitespace-nowrap">
+          🚴 Road &amp; Gravel
+        </button>
+        <button data-cat="Hybrid" onclick="setCategory('Hybrid')" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium bg-carbon-900 text-gray-300 hover:bg-carbon-800 border border-carbon-800 transition whitespace-nowrap">
+          🏙️ Hybrid / Kids
+        </button>
+      </div>
+
+      <!-- Sort Dropdown -->
+      <div class="flex items-center gap-2 text-sm">
+        <label for="sortSelect" class="text-gray-400">Sort:</label>
+        <select id="sortSelect" onchange="applyFilters()" class="bg-carbon-900 border border-carbon-700 rounded-xl px-3 py-2 text-gray-200 text-sm outline-none focus:border-volt-400">
+          <option value="featured">Featured First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest Listed</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div class="flex flex-col lg:flex-row gap-7">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside class="w-full lg:w-64 shrink-0 space-y-6">
+        <div class="bg-carbon-900 border border-carbon-800 rounded-2xl p-5 space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-base text-white">Filters</h2>
+            <button onclick="resetFilters()" class="text-xs text-volt-400 hover:underline">Reset all</button>
+          </div>
+
+          <!-- City Filter -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">City</label>
+            <select id="cityFilter" onchange="applyFilters()" class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-sm text-gray-200 outline-none focus:border-volt-400">
+              <option value="All">All India</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Pune">Pune</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Chennai">Chennai</option>
+            </select>
+          </div>
+
+          <!-- Brand Filter -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Brand</label>
+            <select id="brandFilter" onchange="applyFilters()" class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-sm text-gray-200 outline-none focus:border-volt-400">
+              <option value="All">All Brands</option>
+              <option value="EMotorad">EMotorad</option>
+              <option value="Hero Lectro">Hero Lectro</option>
+              <option value="Trek">Trek</option>
+              <option value="Rockrider">Rockrider (Decathlon)</option>
+              <option value="Polygon">Polygon</option>
+              <option value="Firefox">Firefox</option>
+            </select>
+          </div>
+
+          <!-- Max Budget Slider -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-semibold uppercase tracking-wider text-gray-400">Max Budget</label>
+              <span id="budgetValue" class="text-sm font-bold text-volt-400">₹1,50,000</span>
+            </div>
+            <input
+              id="budgetSlider"
+              type="range"
+              min="5000"
+              max="150000"
+              step="2500"
+              value="150000"
+              oninput="updateBudgetLabel(this.value); applyFilters();"
+              class="w-full"
+            />
+            <div class="flex justify-between text-[11px] text-gray-500 mt-1">
+              <span>₹5k</span>
+              <span>₹75k</span>
+              <span>₹1.5L</span>
+            </div>
+          </div>
+
+          <!-- Condition Filter -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Condition</label>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                <input type="radio" name="condition" value="All" checked onchange="applyFilters()" class="accent-volt-400">
+                <span>Any Condition</span>
+              </label>
+              <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                <input type="radio" name="condition" value="Like New" onchange="applyFilters()" class="accent-volt-400">
+                <span>Like New (Under 6 mos)</span>
+              </label>
+              <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                <input type="radio" name="condition" value="Mint" onchange="applyFilters()" class="accent-volt-400">
+                <span>Mint / Serviced</span>
+              </label>
+              <label class="flex items-center gap-2 text-gray-300 cursor-pointer">
+                <input type="radio" name="condition" value="Good" onchange="applyFilters()" class="accent-volt-400">
+                <span>Good (Daily Rider)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- LISTINGS GRID -->
+      <section class="flex-1">
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-sm text-gray-400">
+            Showing <span id="resultCount" class="font-semibold text-white">0</span> verified bicycles
+          </p>
+        </div>
+
+        <div id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Cards injected by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-carbon-900 border border-carbon-800 rounded-2xl p-12 text-center">
+          <div class="w-12 h-12 rounded-full bg-carbon-800 text-volt-400 flex items-center justify-center mx-auto mb-3 text-xl">🚲</div>
+          <h3 class="font-display font-bold text-lg text-white">No bicycles match your exact filters</h3>
+          <p class="text-sm text-gray-400 mt-1 max-w-md mx-auto">Try increasing your budget slider or clearing the city/brand filters to see more rides.</p>
+          <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-volt-400 text-carbon-950 font-semibold text-sm">Reset Filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-carbon-800 bg-carbon-950 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <div>© 2026 CycleXDeals India. Built for Indian cyclists.</div>
+      <div class="flex items-center gap-4">
+        <span>Always inspect frame serial &amp; original invoice before payment.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: BIKE DETAILS & SPECS                             -->
+  <!-- ========================================================= -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-carbon-900 border border-carbon-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-[fadeIn_0.15s_ease-out]">
+      <div class="relative h-56 sm:h-64 bg-carbon-800">
+        <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeDetailModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-carbon-950/80 text-white hover:bg-volt-400 hover:text-carbon-950 flex items-center justify-center transition">✕</button>
+        <span id="detailBadge" class="absolute bottom-3 left-3 px-3 py-1 rounded-lg text-xs font-bold bg-volt-400 text-carbon-950"></span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <p id="detailBrandCity" class="text-xs font-semibold uppercase tracking-wider text-volt-400"></p>
+            <h3 id="detailTitle" class="font-display text-2xl font-bold text-white mt-0.5"></h3>
+          </div>
+          <div class="text-right">
+            <div id="detailPrice" class="font-display text-2xl font-bold text-white"></div>
+            <div id="detailOriginalPrice" class="text-xs text-gray-500 line-through"></div>
+          </div>
+        </div>
+
+        <p id="detailDesc" class="text-sm text-gray-300 leading-relaxed"></p>
+
+        <!-- Specs Grid -->
+        <div id="detailSpecs" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="pt-4 border-t border-carbon-800 flex items-center justify-between gap-3">
+          <div class="text-xs text-gray-400">
+            Seller: <span id="detailSeller" class="text-white font-semibold"></span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button id="detailSaveBtn" class="px-4 py-2.5 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-white text-sm font-medium transition">
+              Save
+            </button>
+            <button id="detailChatBtn" class="px-5 py-2.5 rounded-xl bg-volt-400 hover:bg-volt-500 text-carbon-950 font-semibold text-sm transition">
+              Chat with Seller
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: POST A NEW BIKE LISTING                          -->
+  <!-- ========================================================= -->
+  <div id="sellModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-carbon-900 border border-carbon-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-carbon-800">
+        <h3 class="font-display text-xl font-bold text-white">List Your Bicycle on CycleXDeals</h3>
+        <button onclick="closeSellModal()" class="text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <form id="sellForm" onsubmit="handleSellSubmit(event)" class="mt-4 space-y-4 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Brand *</label>
+            <select id="sellBrand" required class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white">
+              <option value="EMotorad">EMotorad</option>
+              <option value="Hero Lectro">Hero Lectro</option>
+              <option value="Trek">Trek</option>
+              <option value="Rockrider">Rockrider</option>
+              <option value="Polygon">Polygon</option>
+              <option value="Firefox">Firefox</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Category *</label>
+            <select id="sellCategory" required class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white">
+              <option value="Electric">Electric / E-Bike</option>
+              <option value="MTB">MTB</option>
+              <option value="Road">Road &amp; Gravel</option>
+              <option value="Hybrid">Hybrid / Kids</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Model Title *</label>
+          <input id="sellTitle" type="text" required placeholder="e.g., EMotorad T-Rex Air or Rockrider ST50" class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Asking Price (₹) *</label>
+            <input id="sellPrice" type="number" min="2000" max="500000" required placeholder="18500" class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">City *</label>
+            <select id="sellCity" required class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white">
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Pune">Pune</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Chennai">Chennai</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Frame Size</label>
+            <input id="sellFrame" type="text" placeholder="M / 17.5&quot;" value="Medium (17.5&quot;)" class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Gears / Motor</label>
+            <input id="sellGears" type="text" placeholder="21-Speed / 250W" value="21-Speed Shimano" class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Condition</label>
+            <select id="sellCondition" class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white">
+              <option value="Like New">Like New</option>
+              <option value="Mint">Mint</option>
+              <option value="Good">Good</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Seller Name *</label>
+          <input id="sellSeller" type="text" required placeholder="Your name (e.g., Arjun R.)" class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Notes &amp; Accessories Included</label>
+          <textarea id="sellDesc" rows="2" placeholder="Mention invoice availability, mudguards, lock, battery health..." class="w-full bg-carbon-950 border border-carbon-700 rounded-xl px-3 py-2 text-white"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeSellModal()" class="px-4 py-2 rounded-xl bg-carbon-800 text-gray-300">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-volt-400 hover:bg-volt-500 text-carbon-950 font-semibold">Publish Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DRAWER 1: INTERACTIVE SELLER MESSAGING                    -->
+  <!-- ========================================================= -->
+  <div id="chatDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-carbon-900 border-l border-carbon-800 h-full flex flex-col shadow-2xl">
+      <!-- Chat Header -->
+      <div class="p-4 border-b border-carbon-800 flex items-center justify-between bg-carbon-950">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <h4 id="chatSellerName" class="font-display font-bold text-white text-base">Seller</h4>
+          </div>
+          <p id="chatBikeSubtitle" class="text-xs text-gray-400 truncate max-w-[270px]"></p>
+        </div>
+        <button onclick="closeChatDrawer()" class="w-8 h-8 rounded-lg bg-carbon-800 text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Messages Feed -->
+      <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm">
+        <!-- Messages injected here -->
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-4 py-2 border-t border-carbon-800 bg-carbon-950/60 flex gap-1.5 overflow-x-auto">
+        <button onclick="sendQuickMessage('Is the price slightly negotiable?')" class="text-xs px-2.5 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 text-gray-300 whitespace-nowrap border border-carbon-700">Price negotiable?</button>
+        <button onclick="sendQuickMessage('Can we schedule a test ride this weekend?')" class="text-xs px-2.5 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 text-gray-300 whitespace-nowrap border border-carbon-700">Schedule test ride</button>
+        <button onclick="sendQuickMessage('Do you have the original invoice & warranty card?')" class="text-xs px-2.5 py-1 rounded-lg bg-carbon-800 hover:bg-carbon-700 text-gray-300 whitespace-nowrap border border-carbon-700">Original invoice?</button>
+      </div>
+
+      <!-- Chat Input -->
+      <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-carbon-800 bg-carbon-950 flex gap-2">
+        <input id="chatInput" type="text" placeholder="Message seller..." class="flex-1 bg-carbon-900 border border-carbon-700 focus:border-volt-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-volt-400 text-carbon-950 font-semibold text-sm">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DRAWER 2: SAVED GARAGE                                    -->
+  <!-- ========================================================= -->
+  <div id="savedDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-carbon-900 border-l border-carbon-800 h-full flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-carbon-800 flex items-center justify-between bg-carbon-950">
+        <h4 class="font-display font-bold text-white text-lg">Your Saved Garage</h4>
+        <button onclick="closeSavedDrawer()" class="w-8 h-8 rounded-lg bg-carbon-800 text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <div id="savedList" class="flex-1 p-4 overflow-y-auto space-y-3">
+        <!-- Saved items rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC                                         -->
+  <!-- ========================================================= -->
+  <script>
+    const INITIAL_BIKES = [
+      {
+        id: 1,
+        brand: "EMotorad",
+        title: "EMotorad T-Rex Air (2025)",
+        category: "Electric",
+        price: 27500,
+        originalPrice: 34999,
+        city: "Bengaluru",
+        area: "Indiranagar",
+        condition: "Like New",
+        frameSize: "18\" Alloy",
+        gears: "7-Speed + 250W Hub",
+        wheelSize: "27.5\" Nylon",
+        battery: "36V 10.2Ah Removable",
+        seller: "Rohan Kulkarni",
+        featured: true,
+        image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=80",
+        description: "Only 310 km ridden on Bengaluru office commutes. Includes original charger, dual keys, front LED headlight, and Decathlon mudguards."
+      },
+      {
+        id: 2,
+        brand: "Trek",
+        title: "Trek Marlin 6 Gen 3",
+        category: "MTB",
+        price: 46000,
+        originalPrice: 61999,
+        city: "Pune",
+        area: "Baner",
+        condition: "Mint",
+        frameSize: "M/L (18.5\")",
+        gears: "1x10 Shimano Deore",
+        wheelSize: "29\" Bontrager",
+        battery: "N/A (Acoustic)",
+        seller: "Siddharth Joshi",
+        featured: true,
+        image: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=80",
+        description: "Trail-ready hardtail with hydraulic disc brakes and SR Suntour lockout fork. Recently serviced at Trek store Pune with new chain."
+      },
+      {
+        id: 3,
+        brand: "Rockrider",
+        title: "Rockrider EXPL 10 Low Frame",
+        category: "Hybrid",
+        price: 8200,
+        originalPrice: 11999,
+        city: "Bengaluru",
+        area: "Jayanagar",
+        condition: "Like New",
+        frameSize: "S/M Low-Step",
+        gears: "Single Speed",
+        wheelSize: "26\" Double-Wall",
+        battery: "N/A (Acoustic)",
+        seller: "Meera Nair",
+        featured: false,
+        image: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=80",
+        description: "Easy-mount low-frame geometry ideal for riders 5'0\" to 5'6\". Bought from Decathlon Bannerghatta Road; includes kickstand and bell."
+      },
+      {
+        id: 4,
+        brand: "Hero Lectro",
+        title: "Hero Lectro H5 Commuter E-Bike",
+        category: "Electric",
+        price: 21500,
+        originalPrice: 28999,
+        city: "Delhi NCR",
+        area: "Gurugram Sec-56",
+        condition: "Good",
+        frameSize: "18.5\" Carbon Steel",
+        gears: "Single Speed + Throttle",
+        wheelSize: "27.5\" Disc",
+        battery: "36V 5.8Ah IP67",
+        seller: "Kabir Malhotra",
+        featured: false,
+        image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=80",
+        description: "4-mode pedal assist with thumb throttle. Gives 30 km real-world range per charge. Original GST bill available."
+      },
+      {
+        id: 5,
+        brand: "Polygon",
+        title: "Polygon Strattos S3 Disc Road Bike",
+        category: "Road",
+        price: 58000,
+        originalPrice: 74990,
+        city: "Mumbai",
+        area: "Bandra West",
+        condition: "Mint",
+        frameSize: "51cm (Medium)",
+        gears: "2x9 Shimano Sora",
+        wheelSize: "700x28c",
+        battery: "N/A (Carbon Fork)",
+        seller: "Aditya Deshmukh",
+        featured: true,
+        image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=80",
+        description: "Endurance ALX alloy frame with full carbon fork. Zero crashes, wrapped in fresh Supacaz bar tape, ready for weekend Worli Sea Face rides."
+      },
+      {
+        id: 6,
+        brand: "Rockrider",
+        title: "Rockrider ST100 21-Speed MTB",
+        category: "MTB",
+        price: 12500,
+        originalPrice: 17999,
+        city: "Hyderabad",
+        area: "Gachibowli",
+        condition: "Good",
+        frameSize: "Large (19\")",
+        gears: "3x7 Microshift",
+        wheelSize: "27.5\" MTB",
+        battery: "N/A (Acoustic)",
+        seller: "Vikram Reddy",
+        featured: false,
+        image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=900&q=80",
+        description: "80mm front suspension fork, lifetime Decathlon frame warranty transferable via app. Bottle cage and gel seat cover included."
+      },
+      {
+        id: 7,
+        brand: "EMotorad",
+        title: "EMotorad Doodle V3 Fat-Tire Foldable",
+        category: "Electric",
+        price: 39500,
+        originalPrice: 52999,
+        city: "Chennai",
+        area: "Adyar",
+        condition: "Like New",
+        frameSize: "Foldable Alloy",
+        gears: "7-Speed Shimano",
+        wheelSize: "20\" x 4\" Fat Tire",
+        battery: "36V 12.75Ah",
+        seller: "Karthik Subramanian",
+        featured: false,
+        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80",
+        description: "Fits easily inside a car boot. LCD display, mechanical disc brakes, and rear carrier rack included. Hardly used for 4 months."
+      },
+      {
+        id: 8,
+        brand: "Firefox",
+        title: "Firefox Rapide 21S Hybrid",
+        category: "Hybrid",
+        price: 14800,
+        originalPrice: 21500,
+        city: "Bengaluru",
+        area: "Whitefield",
+        condition: "Mint",
+        frameSize: "19.5\" Alloy",
+        gears: "21-Speed Shimano Tourney",
+        wheelSize: "700x35c",
+        battery: "N/A (Acoustic)",
+        seller: "Sneha Rao",
+        featured: false,
+        image: "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=80",
+        description: "Fast rolling 700c hybrid built for Cubbon Park and ORR cycling lanes. Tuned last month with fresh brake pads."
+      }
+    ];
+
+    // State
+    let bikes = JSON.parse(localStorage.getItem('cyclexdeals_bikes_v2')) || INITIAL_BIKES;
+    let savedIds = JSON.parse(localStorage.getItem('cyclexdeals_saved_v2')) || [];
+    let chatHistory = JSON.parse(localStorage.getItem('cyclexdeals_chats_v2')) || {};
+    let selectedCategory = 'All';
+    let activeChatBikeId = null;
+
+    // Helpers
+    const formatINR = (num) => '₹' + Number(num).toLocaleString('en-IN');
+
+    function saveState() {
+      localStorage.setItem('cyclexdeals_bikes_v2', JSON.stringify(bikes));
+      localStorage.setItem('cyclexdeals_saved_v2', JSON.stringify(savedIds));
+      localStorage.setItem('cyclexdeals_chats_v2', JSON.stringify(chatHistory));
+      updateSavedBadge();
+      document.getElementById('statTotalBikes').textContent = bikes.length;
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('savedBadge').textContent = savedIds.length;
+    }
+
+    function updateBudgetLabel(val) {
+      document.getElementById('budgetValue').textContent = formatINR(val);
+    }
+
+    function syncSearch(val) {
+      document.getElementById('searchInput').value = val;
+      applyFilters();
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-volt-400 text-carbon-950 transition whitespace-nowrap';
+        } else {
+          btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-medium bg-carbon-900 text-gray-300 hover:bg-carbon-800 border border-carbon-800 transition whitespace-nowrap';
+        }
+      });
+      applyFilters();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'All';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      document.getElementById('cityFilter').value = 'All';
+      document.getElementById('brandFilter').value = 'All';
+      document.getElementById('budgetSlider').value = 150000;
+      document.getElementById('sortSelect').value = 'featured';
+      document.querySelector('input[name="condition"][value="All"]').checked = true;
+      updateBudgetLabel(150000);
+      setCategory('All');
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const city = document.getElementById('cityFilter').value;
+      const brand = document.getElementById('brandFilter').value;
+      const maxBudget = Number(document.getElementById('budgetSlider').value);
+      const condition = document.querySelector('input[name="condition"]:checked').value;
+      const sort = document.getElementById('sortSelect').value;
+
+      let filtered = bikes.filter(bike => {
+        const matchesCat = selectedCategory === 'All' || bike.category === selectedCategory;
+        const matchesCity = city === 'All' || bike.city === city;
+        const matchesBrand = brand === 'All' || bike.brand === brand;
+        const matchesBudget = bike.price <= maxBudget;
+        const matchesCond = condition === 'All' || bike.condition === condition;
+        const matchesQuery = !query ||
+          bike.title.toLowerCase().includes(query) ||
+          bike.brand.toLowerCase().includes(query) ||
+          bike.city.toLowerCase().includes(query) ||
+          bike.area.toLowerCase().includes(query) ||
+          bike.frameSize.toLowerCase().includes(query);
+
+        return matchesCat && matchesCity && matchesBrand && matchesBudget && matchesCond && matchesQuery;
+      });
+
+      // Sorting
+      if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      else if (sort === 'newest') filtered.sort((a, b) => b.id - a.id);
+      else filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+      renderBikes(filtered);
+    }
+
+    function renderBikes(list) {
+      const grid = document.getElementById('listingsGrid');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('resultCount').textContent = list.length;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
         return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(bike => {
+        const isSaved = savedIds.includes(bike.id);
+        const discount = bike.originalPrice ? Math.round((1 - bike.price / bike.originalPrice) * 100) : 0;
+
+        return `
+          <article class="bg-carbon-900 border border-carbon-800 hover:border-volt-400/60 rounded-2xl overflow-hidden flex flex-col justify-between group transition duration-200">
+            <div>
+              <!-- Image Header -->
+              <div class="relative h-48 bg-carbon-800 overflow-hidden cursor-pointer" onclick="openDetailModal(${bike.id})">
+                <img src="${bike.image}" alt="${bike.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <div class="absolute top-3 left-3 flex gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-carbon-950/85 text-volt-400 border border-carbon-700">
+                    ${bike.category}
+                  </span>
+                  ${discount > 0 ? `<span class="px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/90 text-carbon-950">${discount}% OFF</span>` : ''}
+                </div>
+                <button
+                  onclick="event.stopPropagation(); toggleSave(${bike.id})"
+                  title="Save to Garage"
+                  class="absolute top-3 right-3 w-8 h-8 rounded-full bg-carbon-950/80 hover:bg-carbon-900 flex items-center justify-center border border-carbon-700 transition"
+                >
+                  <svg class="w-4 h-4 ${isSaved ? 'text-volt-400 fill-volt-400' : 'text-gray-300'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Body -->
+              <div class="p-4">
+                <div class="flex items-center justify-between text-xs text-gray-400 mb-1">
+                  <span class="font-semibold text-volt-400">${bike.brand}</span>
+                  <span>📍 ${bike.area}, ${bike.city}</span>
+                </div>
+
+                <h3 onclick="openDetailModal(${bike.id})" class="font-display font-bold text-lg text-white hover:text-volt-400 cursor-pointer line-clamp-1 transition">
+                  ${bike.title}
+                </h3>
+
+                <!-- Quick Spec Chips -->
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-carbon-800 text-gray-300 border border-carbon-700">${bike.condition}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-carbon-800 text-gray-300 border border-carbon-700">${bike.frameSize}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-carbon-800 text-gray-300 border border-carbon-700">${bike.gears}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-4 pb-4 pt-3 border-t border-carbon-800/80 flex items-center justify-between">
+              <div>
+                <div class="font-display font-bold text-xl text-white">${formatINR(bike.price)}</div>
+                ${bike.originalPrice ? `<div class="text-[11px] text-gray-500 line-through">${formatINR(bike.originalPrice)}</div>` : ''}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="openDetailModal(${bike.id})" class="px-3 py-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-xs font-semibold text-gray-200 transition">
+                  Specs
+                </button>
+                <button onclick="openChatDrawer(${bike.id})" class="px-3.5 py-2 rounded-xl bg-volt-400 hover:bg-volt-500 text-carbon-950 text-xs font-bold transition">
+                  Chat
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    const {error}=await db.auth.signInWithPassword({email,password});
-    if(error){showStatus(error.message,"error");return;}
-    closeAuth();
-}
-
-async function logout(){
-    await db.auth.signOut();
-}
-
-/* =========================================================
-   LOCATION UI
-========================================================= */
-function populateStateSelect(id,includeAll=false){
-    const select=document.getElementById(id);
-    if(!select)return;
-    const first=includeAll?'<option value="All">All India — State/UT</option>':'<option value="">Select state / UT</option>';
-    select.innerHTML=first+Object.keys(INDIA_LOCATIONS).map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
-}
-
-function populateListingCities(){
-    const state=document.getElementById("listingState").value;
-    const city=document.getElementById("listingCity");
-    city.innerHTML="<option value=\"\">Select city</option>";
-    city.disabled=!state;
-    if(state && INDIA_LOCATIONS[state]){
-        city.innerHTML+=INDIA_LOCATIONS[state].map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+    // Save / Bookmark Logic
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+      } else {
+        savedIds.push(id);
+      }
+      saveState();
+      applyFilters();
+      renderSavedDrawer();
     }
-}
 
-function populateBrowseCities(){
-    const state=document.getElementById("locationStateFilter").value;
-    const city=document.getElementById("locationCityFilter");
-    city.innerHTML="<option value=\"All\">All cities</option>";
-    city.disabled=state==="All";
-    if(state!=="All" && INDIA_LOCATIONS[state]){
-        city.innerHTML+=INDIA_LOCATIONS[state].map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+    // Detail Modal Logic
+    function openDetailModal(id) {
+      const bike = bikes.find(b => b.id === id);
+      if (!bike) return;
+
+      document.getElementById('detailImg').src = bike.image;
+      document.getElementById('detailBadge').textContent = `${bike.category} • ${bike.condition}`;
+      document.getElementById('detailBrandCity').textContent = `${bike.brand} • ${bike.area}, ${bike.city}`;
+      document.getElementById('detailTitle').textContent = bike.title;
+      document.getElementById('detailPrice').textContent = formatINR(bike.price);
+      document.getElementById('detailOriginalPrice').textContent = bike.originalPrice ? `MRP ${formatINR(bike.originalPrice)}` : '';
+      document.getElementById('detailDesc').textContent = bike.description;
+      document.getElementById('detailSeller').textContent = bike.seller;
+
+      document.getElementById('detailSpecs').innerHTML = `
+        <div class="bg-carbon-950 border border-carbon-800 rounded-xl p-2.5">
+          <div class="text-[10px] uppercase text-gray-500">Frame Size</div>
+          <div class="text-xs font-semibold text-white mt-0.5">${bike.frameSize}</div>
+        </div>
+        <div class="bg-carbon-950 border border-carbon-800 rounded-xl p-2.5">
+          <div class="text-[10px] uppercase text-gray-500">Drivetrain</div>
+          <div class="text-xs font-semibold text-white mt-0.5">${bike.gears}</div>
+        </div>
+        <div class="bg-carbon-950 border border-carbon-800 rounded-xl p-2.5">
+          <div class="text-[10px] uppercase text-gray-500">Wheels</div>
+          <div class="text-xs font-semibold text-white mt-0.5">${bike.wheelSize}</div>
+        </div>
+        <div class="bg-carbon-950 border border-carbon-800 rounded-xl p-2.5">
+          <div class="text-[10px] uppercase text-gray-500">Battery / Fork</div>
+          <div class="text-xs font-semibold text-white mt-0.5">${bike.battery}</div>
+        </div>
+      `;
+
+      const isSaved = savedIds.includes(bike.id);
+      const saveBtn = document.getElementById('detailSaveBtn');
+      saveBtn.textContent = isSaved ? 'Saved ✓' : 'Save Bike';
+      saveBtn.onclick = () => {
+        toggleSave(bike.id);
+        openDetailModal(bike.id);
+      };
+
+      document.getElementById('detailChatBtn').onclick = () => {
+        closeDetailModal();
+        openChatDrawer(bike.id);
+      };
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
-}
 
-/* =========================================================
-   AUTH STATE
-========================================================= */
-async function loadProfile(){
-    if(!currentUser){currentProfile=null;return;}
-    const {data}=await db.from("profiles").select("id,username,display_name").eq("id",currentUser.id).maybeSingle();
-    currentProfile=data||null;
-}
-
-function updateAccountUI(){
-    const btn=document.getElementById("accountButton");
-    if(!btn)return;
-    if(currentUser){
-        const name=currentProfile?.display_name||currentProfile?.username||currentUser.email?.split("@")[0]||"Account";
-        btn.textContent="👤 "+name;
-        btn.classList.add("logged-in");
-    }else{
-        btn.textContent="👤 Log in";
-        btn.classList.remove("logged-in");
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
-}
 
-async function onAuthChanged(){
-    const {data}=await db.auth.getSession();
-    currentUser=data.session?.user||null;
-    await loadProfile();
-    updateAccountUI();
-    await loadListings();
-    await loadUnreadCount();
-    setupRealtime();
-}
+    // Sell Modal Logic
+    function openSellModal() {
+      const modal = document.getElementById('sellModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-/* =========================================================
-   LISTINGS
-========================================================= */
-async function loadListings(){
-    const {data,error}=await db
-        .from("listings")
-        .select("*, seller:profiles(id,display_name,username)")
-        .eq("status","active")
-        .order("created_at",{ascending:false});
-    if(error){
-        console.error(error);
-        renderListings([]);
+    function closeSellModal() {
+      const modal = document.getElementById('sellModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSellSubmit(e) {
+      e.preventDefault();
+      const category = document.getElementById('sellCategory').value;
+      const defaultImages = {
+        Electric: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=80",
+        MTB: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=80",
+        Road: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=80",
+        Hybrid: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=80"
+      };
+
+      const price = Number(document.getElementById('sellPrice').value);
+      const newBike = {
+        id: Date.now(),
+        brand: document.getElementById('sellBrand').value,
+        title: document.getElementById('sellTitle').value.trim(),
+        category,
+        price,
+        originalPrice: Math.round(price * 1.28),
+        city: document.getElementById('sellCity').value,
+        area: "Central Hub",
+        condition: document.getElementById('sellCondition').value,
+        frameSize: document.getElementById('sellFrame').value || "Medium",
+        gears: document.getElementById('sellGears').value || "Standard",
+        wheelSize: "27.5\"",
+        battery: category === "Electric" ? "36V Li-Ion" : "N/A",
+        seller: document.getElementById('sellSeller').value.trim(),
+        featured: true,
+        image: defaultImages[category],
+        description: document.getElementById('sellDesc').value.trim() || "Well-maintained bicycle available for immediate inspection and test ride."
+      };
+
+      bikes.unshift(newBike);
+      saveState();
+      document.getElementById('sellForm').reset();
+      closeSellModal();
+      applyFilters();
+    }
+
+    // Chat Drawer Logic
+    function openChatDrawer(bikeId) {
+      const bike = bikes.find(b => b.id === bikeId);
+      if (!bike) return;
+      activeChatBikeId = bikeId;
+
+      document.getElementById('chatSellerName').textContent = bike.seller;
+      document.getElementById('chatBikeSubtitle').textContent = `${bike.title} • ${formatINR(bike.price)} (${bike.city})`;
+
+      if (!chatHistory[bikeId]) {
+        chatHistory[bikeId] = [
+          {
+            sender: 'seller',
+            text: `Hi! Thanks for checking out my ${bike.title} in ${bike.area}, ${bike.city}. Let me know if you want to inspect the bike or take a quick test ride.`
+          }
+        ];
+        saveState();
+      }
+
+      renderChatMessages();
+      const drawer = document.getElementById('chatDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeChatDrawer() {
+      const drawer = document.getElementById('chatDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function renderChatMessages() {
+      const container = document.getElementById('chatMessages');
+      const msgs = chatHistory[activeChatBikeId] || [];
+      container.innerHTML = msgs.map(m => `
+        <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl ${
+            m.sender === 'user'
+              ? 'bg-volt-400 text-carbon-950 font-medium rounded-br-sm'
+              : 'bg-carbon-800 text-gray-200 border border-carbon-700 rounded-bl-sm'
+          }">
+            ${m.text}
+          </div>
+        </div>
+      `).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendQuickMessage(text) {
+      document.getElementById('chatInput').value = text;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text || !activeChatBikeId) return;
+
+      const bike = bikes.find(b => b.id === activeChatBikeId);
+      chatHistory[activeChatBikeId].push({ sender: 'user', text });
+      input.value = '';
+      renderChatMessages();
+      saveState();
+
+      // Contextual simulated seller response
+      setTimeout(() => {
+        let reply = `Sure! I'm available around ${bike.area} after 5:30 PM on weekdays or Sunday morning if you'd like to check it out.`;
+        const lower = text.toLowerCase();
+        if (lower.includes('negotiable') || lower.includes('price') || lower.includes('last')) {
+          const offer = Math.round(bike.price * 0.94);
+          reply = `Since it's in ${bike.condition.toLowerCase()} condition, I can do ${formatINR(offer)} if you pick it up this week.`;
+        } else if (lower.includes('invoice') || lower.includes('bill') || lower.includes('warranty')) {
+          reply = `Yes, I have the original GST invoice and serial number ready to share during inspection.`;
+        }
+        chatHistory[activeChatBikeId].push({ sender: 'seller', text: reply });
+        renderChatMessages();
+        saveState();
+      }, 650);
+    }
+
+    // Saved Garage Drawer
+    function openSavedDrawer() {
+      renderSavedDrawer();
+      const drawer = document.getElementById('savedDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeSavedDrawer() {
+      const drawer = document.getElementById('savedDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function renderSavedDrawer() {
+      const container = document.getElementById('savedList');
+      const savedBikes = bikes.filter(b => savedIds.includes(b.id));
+
+      if (savedBikes.length === 0) {
+        container.innerHTML = `<div class="text-center text-gray-500 text-sm py-12">No bicycles saved yet. Bookmark bikes to compare them here.</div>`;
         return;
+      }
+
+      container.innerHTML = savedBikes.map(b => `
+        <div class="bg-carbon-950 border border-carbon-800 rounded-xl p-3 flex items-center gap-3">
+          <img src="${b.image}" alt="${b.title}" class="w-16 h-16 rounded-lg object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h5 class="font-semibold text-white text-sm truncate">${b.title}</h5>
+            <p class="text-xs text-gray-400">${b.city} • ${b.frameSize}</p>
+            <p class="text-sm font-bold text-volt-400 mt-0.5">${formatINR(b.price)}</p>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <button onclick="closeSavedDrawer(); openChatDrawer(${b.id})" class="px-2.5 py-1 rounded-lg bg-volt-400 text-carbon-950 text-xs font-bold">Chat</button>
+            <button onclick="toggleSave(${b.id})" class="px-2.5 py-1 rounded-lg bg-carbon-800 text-gray-400 text-xs">Remove</button>
+          </div>
+        </div>
+      `).join('');
     }
-    renderListings(data||[]);
-}
 
-function renderListings(list){
-    const grid=document.getElementById("bikeGrid");
-    grid.innerHTML="";
-    if(!list.length){
-        grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:50px;color:#6b7280"><h2>No cycles listed yet 😕</h2><p style="margin-top:8px">Be the first person to list a cycle.</p></div>`;
-        return;
-    }
-    list.forEach(bike=>{
-        const card=document.createElement("div");
-        card.className="card";
-        const sellerName=bike.seller?.display_name||bike.seller?.username||"Seller";
-        const mine=currentUser && bike.seller_id===currentUser.id;
-        card.innerHTML=`
-            <div class="bike-image">${bike.image_urls?.length?`<img src="${escapeHTML(bike.image_urls[0])}" style="width:100%;height:100%;object-fit:cover" alt="Cycle">`:bike.category==="E-Bike"?"⚡":bike.category==="Road"?"🏁":bike.category==="Kids"?"🧒":"🚲"}</div>
-            <div class="card-body">
-                <h3>${escapeHTML(bike.brand)} ${escapeHTML(bike.model)}</h3>
-                <div class="price">₹${Number(bike.price).toLocaleString("en-IN")}</div>
-                <div class="details">${escapeHTML(bike.condition)} · ${escapeHTML(bike.category)}</div>
-                <div class="location">📍 ${escapeHTML(bike.city)}, ${escapeHTML(bike.state)}</div>
-                <div class="location">👤 ${escapeHTML(sellerName)}</div>
-                <button class="view-button" onclick="viewBike(${bike.id})">View Details</button>
-                ${mine?`<div class="manage-row"><button class="manage-btn edit" onclick="editListing(${bike.id})">✏️ Edit</button><button class="manage-btn delete" onclick="deleteListing(${bike.id})">🗑️ Delete</button></div>`:""}
-            </div>`;
-        grid.appendChild(card);
-    });
-}
-
-async function viewBike(id){
-    const {data,error}=await db.from("listings").select("*, seller:profiles(id,display_name,username)").eq("id",id).single();
-    if(error||!data){alert("Couldn't open this listing.");return;}
-    currentSellerBike=data;
-    const sellerName=data.seller?.display_name||data.seller?.username||"Seller";
-    document.getElementById("modalContent").innerHTML=`
-        <div class="bike-image" style="height:260px;border-radius:12px">${data.image_urls?.length?`<img src="${escapeHTML(data.image_urls[0])}" style="width:100%;height:100%;object-fit:cover;border-radius:12px" alt="Cycle">`:data.category==="E-Bike"?"⚡":data.category==="Road"?"🏁":data.category==="Kids"?"🧒":"🚲"}</div>
-        <h2 style="margin-top:20px">${escapeHTML(data.brand)} ${escapeHTML(data.model)}</h2>
-        <div class="modal-price">₹${Number(data.price).toLocaleString("en-IN")}</div>
-        <p><strong>Category:</strong> ${escapeHTML(data.category)}</p>
-        <p style="margin-top:8px"><strong>Condition:</strong> ${escapeHTML(data.condition)}</p>
-        <p style="margin-top:8px"><strong>Location:</strong> 📍 ${escapeHTML(data.city)}, ${escapeHTML(data.state)}</p>
-        <p style="margin-top:8px"><strong>Seller:</strong> ${escapeHTML(sellerName)}</p>
-        <p style="margin-top:20px;line-height:1.6">${escapeHTML(data.details||"No description provided.")}</p>
-        ${currentUser?.id===data.seller_id?`<div class="manage-row"><button class="manage-btn edit" onclick="closeModal();editListing(${data.id})">✏️ Edit Listing</button><button class="manage-btn delete" onclick="closeModal();deleteListing(${data.id})">🗑️ Delete Listing</button></div>`:`<button class="contact-button" onclick="contactSeller()">💬 Talk to Seller</button>`}`;
-    document.getElementById("bikeModal").style.display="flex";
-}
-
-async function deleteListing(id){
-    if(!currentUser){showAuth();return;}
-    if(!confirm("Delete this listing? This cannot be undone."))return;
-    const {error}=await db.from("listings").delete().eq("id",id).eq("seller_id",currentUser.id);
-    if(error){alert(error.message);return;}
-    await loadListings();
-}
-
-async function editListing(id){
-    if(!currentUser){showAuth();return;}
-    const {data,error}=await db.from("listings").select("*").eq("id",id).eq("seller_id",currentUser.id).single();
-    if(error||!data){alert("Listing not found or you do not own it.");return;}
-    document.getElementById("editingListingId").value=data.id;
-    document.getElementById("brand").value=data.brand;
-    document.getElementById("model").value=data.model;
-    document.getElementById("category").value=data.category;
-    document.getElementById("condition").value=data.condition;
-    document.getElementById("price").value=data.price;
-    document.getElementById("listingState").value=data.state;
-    populateListingCities();
-    document.getElementById("listingCity").value=data.city;
-    document.getElementById("details").value=data.details||"";
-    document.getElementById("publishButton").textContent="💾 Save Changes";
-    showSell();
-}
-
-async function addBike(event){
-    event.preventDefault();
-    if(!currentUser){showAuth();return;}
-    const brand=document.getElementById("brand").value;
-    const model=document.getElementById("model").value;
-    const state=document.getElementById("listingState").value;
-    const city=document.getElementById("listingCity").value;
-    if(!brand||!model||!state||!city){alert("Please complete the brand, model and India location.");return;}
-
-    const payload={
-        seller_id:currentUser.id,
-        brand,model,
-        category:document.getElementById("category").value,
-        condition:document.getElementById("condition").value,
-        price:Number(document.getElementById("price").value),
-        state,city,
-        details:document.getElementById("details").value.trim(),
-        image_urls:[]
-    };
-
-    const editingId=document.getElementById("editingListingId").value;
-    let error;
-    if(editingId){
-        ({error}=await db.from("listings").update(payload).eq("id",editingId).eq("seller_id",currentUser.id));
-    }else{
-        ({error}=await db.from("listings").insert(payload));
-    }
-    if(error){alert(error.message);return;}
-
-    event.target.reset();
-    document.getElementById("editingListingId").value="";
-    document.getElementById("model").innerHTML='<option value="">Select a brand first</option>';
-    document.getElementById("model").disabled=true;
-    document.getElementById("modelSearch").value="";
-    document.getElementById("modelSearch").disabled=true;
-    document.getElementById("listingCity").innerHTML='<option value="">Select state first</option>';
-    document.getElementById("listingCity").disabled=true;
-    document.getElementById("publishButton").textContent="🚲 Publish Listing";
-    showHome();
-    await loadListings();
-}
-
-/* =========================================================
-   FILTERS
-========================================================= */
-function searchBikes(){applyFilters();}
-function filterCategory(category,element){
-    currentCategory=category;
-    document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
-    element.classList.add("active");
+    // Initialize App
+    updateSavedBadge();
+    document.getElementById('statTotalBikes').textContent = bikes.length;
     applyFilters();
-}
-async function applyFilters(){
-    const condition=document.getElementById("conditionFilter").value;
-    const price=document.getElementById("priceFilter").value;
-    const search=document.getElementById("searchInput").value.toLowerCase().trim();
-    const state=document.getElementById("locationStateFilter").value;
-    const city=document.getElementById("locationCityFilter").value;
-    const {data,error}=await db.from("listings").select("*, seller:profiles(id,display_name,username)").eq("status","active").order("created_at",{ascending:false});
-    if(error){console.error(error);return;}
-    const filtered=(data||[]).filter(bike=>{
-        if(currentCategory!=="All"&&bike.category!==currentCategory)return false;
-        if(condition!=="All"&&bike.condition!==condition)return false;
-        if(price!=="All"&&Number(bike.price)>Number(price))return false;
-        if(state!=="All"&&bike.state!==state)return false;
-        if(city!=="All"&&bike.city!==city)return false;
-        if(search){
-            const text=`${bike.brand} ${bike.model} ${bike.category} ${bike.city} ${bike.state} ${bike.details}`.toLowerCase();
-            if(!text.includes(search))return false;
-        }
-        return true;
-    });
-    renderListings(filtered);
-}
-
-/* =========================================================
-   BRAND / MODEL SEARCH
-========================================================= */
-function populateBrandOptions(){
-    const select=document.getElementById("brand");
-    select.innerHTML='<option value="">Select a brand</option>'+bikeCatalog.map(item=>`<option value="${escapeHTML(item.brand)}">${escapeHTML(item.brand)}</option>`).join("");
-}
-function filterBrandOptions(){
-    const search=document.getElementById("brandSearch").value.toLowerCase().trim();
-    const select=document.getElementById("brand");
-    const current=select.value;
-    const matches=bikeCatalog.filter(item=>item.brand.toLowerCase().includes(search));
-    select.innerHTML='<option value="">Select a brand</option>'+matches.map(item=>`<option value="${escapeHTML(item.brand)}">${escapeHTML(item.brand)}</option>`).join("");
-    if(matches.some(x=>x.brand===current))select.value=current;
-}
-function updateModelOptions(){
-    const brand=document.getElementById("brand").value;
-    const model=document.getElementById("model");
-    const search=document.getElementById("modelSearch");
-    search.value="";
-    if(!brand){model.disabled=true;search.disabled=true;model.innerHTML='<option value="">Select a brand first</option>';return;}
-    const item=bikeCatalog.find(x=>x.brand===brand);
-    if(!item)return;
-    model.disabled=false;search.disabled=false;
-    model.innerHTML='<option value="">Select a model</option>'+item.models.map(m=>`<option value="${escapeHTML(m)}">${escapeHTML(m)}</option>`).join("");
-}
-function filterModelOptions(){
-    const brand=document.getElementById("brand").value;
-    const search=document.getElementById("modelSearch").value.toLowerCase().trim();
-    const model=document.getElementById("model");
-    if(!brand)return;
-    const item=bikeCatalog.find(x=>x.brand===brand);
-    if(!item)return;
-    const current=model.value;
-    const matches=item.models.filter(m=>m.toLowerCase().includes(search));
-    model.innerHTML='<option value="">Select a model</option>'+matches.map(m=>`<option value="${escapeHTML(m)}">${escapeHTML(m)}</option>`).join("");
-    if(matches.includes(current))model.value=current;
-}
-
-/* =========================================================
-   MESSAGES
-========================================================= */
-async function contactSeller(){
-    if(!currentUser){closeModal();showAuth();showStatus("Log in to message a seller.");return;}
-    const listing=currentSellerBike;
-    if(!listing||listing.seller_id===currentUser.id)return;
-    await openConversation(listing.id,listing.seller_id,`${listing.brand} ${listing.model}`);
-}
-
-async function openConversation(listingId,otherUserId,title){
-    currentChat={listingId,otherUserId,title};
-    closeModal();
-    const modal=document.getElementById("messagesModal");
-    modal.style.display="flex";
-    await renderMessagesList();
-    await renderCurrentConversation();
-}
-
-async function renderCurrentConversation(){
-    if(!currentChat)return;
-    let list=document.getElementById("messagesList");
-    const {data,error}=await db.from("messages").select("id,sender_id,receiver_id,message,created_at,is_read").eq("listing_id",currentChat.listingId).or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${currentChat.otherUserId}),and(sender_id.eq.${currentChat.otherUserId},receiver_id.eq.${currentUser.id})`).order("created_at",{ascending:true});
-    if(error){list.innerHTML=`<p style="color:#991b1b">${escapeHTML(error.message)}</p>`;return;}
-    list.innerHTML=`<div style="font-weight:800;margin-bottom:10px">${escapeHTML(currentChat.title)}</div><div id="conversationBox" class="message-box"></div><form id="messageSendForm" style="display:flex;gap:8px"><input id="liveMessageInput" required placeholder="Write a message..." style="flex:1;padding:12px;border:1px solid #d1d5db;border-radius:8px"><button class="contact-button" style="margin-top:0;width:auto;padding:12px 16px">Send</button></form>`;
-    const box=document.getElementById("conversationBox");
-    (data||[]).forEach(m=>{
-        const d=document.createElement("div");d.className="msg "+(m.sender_id===currentUser.id?"me":"");d.textContent=m.message;box.appendChild(d);
-    });
-    box.scrollTop=box.scrollHeight;
-    await db.from("messages").update({is_read:true}).eq("listing_id",currentChat.listingId).eq("receiver_id",currentUser.id).eq("sender_id",currentChat.otherUserId);
-    document.getElementById("messageSendForm").onsubmit=async e=>{
-        e.preventDefault();
-        const inp=document.getElementById("liveMessageInput");
-        const text=inp.value.trim();
-        if(!text)return;
-        const {error}=await db.from("messages").insert({sender_id:currentUser.id,receiver_id:currentChat.otherUserId,listing_id:currentChat.listingId,message:text});
-        if(error){alert(error.message);return;}
-        inp.value="";
-        await renderCurrentConversation();
-        await loadUnreadCount();
-    };
-}
-
-async function renderMessagesList(){
-    const list=document.getElementById("messagesList");
-    if(!currentUser){list.innerHTML='<p style="color:#6b7280">Log in to see your messages.</p>';return;}
-    const {data,error}=await db.from("messages").select("id,sender_id,receiver_id,listing_id,message,created_at,listings(id,brand,model,state,city)").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(100);
-    if(error){list.innerHTML=`<p style="color:#991b1b">${escapeHTML(error.message)}</p>`;return;}
-    const threads=new Map();
-    (data||[]).forEach(m=>{
-        const other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
-        const key=`${m.listing_id}-${other}`;
-        if(!threads.has(key))threads.set(key,m);
-    });
-    if(!threads.size){list.innerHTML='<p style="color:#6b7280">No messages yet. Open a cycle and tap “Talk to Seller”.</p>';return;}
-    const ids=[...threads.values()].map(m=>m.sender_id===currentUser.id?m.receiver_id:m.sender_id);
-    const unique=[...new Set(ids)];
-    const {data:profiles}=await db.from("profiles").select("id,display_name,username").in("id",unique);
-    const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
-    list.innerHTML="";
-    threads.forEach(m=>{
-        const other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
-        const p=profileMap.get(other);const name=p?.display_name||p?.username||"User";
-        const title=m.listings?`${m.listings.brand} ${m.listings.model}`:"CycleXDeals chat";
-        const item=document.createElement("div");item.className="message-thread";item.innerHTML=`<strong>${escapeHTML(name)}</strong><br><span style="font-size:13px;color:#6b7280">${escapeHTML(title)}</span><br><span style="color:#374151">${escapeHTML(m.message)}</span>`;
-        item.onclick=()=>openConversation(m.listing_id,other,title);
-        list.appendChild(item);
-    });
-}
-
-function showMessages(){
-    if(!currentUser){setAuthMode("login");showAuth();return;}
-    document.getElementById("messagesModal").style.display="flex";
-    currentChat=null;
-    renderMessagesList();
-}
-function closeMessages(){
-    currentChat=null;
-    document.getElementById("messagesModal").style.display="none";
-}
-
-async function loadUnreadCount(){
-    if(!currentUser){document.getElementById("navUnread").style.display="none";return;}
-    const {count}=await db.from("notifications").select("id",{count:"exact",head:true}).eq("user_id",currentUser.id).eq("is_read",false);
-    const el=document.getElementById("navUnread");
-    if(count>0){el.textContent=count;el.style.display="inline-flex";}else el.style.display="none";
-}
-
-/* =========================================================
-   NAV / PAGE
-========================================================= */
-function showSell(){
-    if(!currentUser){setAuthMode("login");showAuth();showStatus("Create an account or log in before selling a cycle.");return;}
-    document.getElementById("listingSection").style.display="none";
-    document.getElementById("sellSection").style.display="block";
-    window.scrollTo({top:document.getElementById("sellSection").offsetTop-80,behavior:"smooth"});
-}
-function showHome(){
-    document.getElementById("sellSection").style.display="none";
-    document.getElementById("listingSection").style.display="block";
-    window.scrollTo({top:0,behavior:"smooth"});
-}
-function scrollToListings(){document.getElementById("listingSection").scrollIntoView({behavior:"smooth"});}
-
-/* =========================================================
-   REALTIME
-========================================================= */
-function setupRealtime(){
-    if(!currentUser)return;
-    if(messageChannel)db.removeChannel(messageChannel);
-    if(notificationChannel)db.removeChannel(notificationChannel);
-
-    messageChannel=db.channel("cyclexdeals-messages-"+currentUser.id)
-        .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:`receiver_id=eq.${currentUser.id}`},async payload=>{
-            await loadUnreadCount();
-            if(currentChat && payload.new.listing_id===currentChat.listingId){await renderCurrentConversation();}
-        })
-        .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:`sender_id=eq.${currentUser.id}`},async payload=>{
-            if(currentChat && payload.new.listing_id===currentChat.listingId){await renderCurrentConversation();}
-        })
-        .subscribe();
-
-    notificationChannel=db.channel("cyclexdeals-notifications-"+currentUser.id)
-        .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:`user_id=eq.${currentUser.id}`},()=>loadUnreadCount())
-        .subscribe();
-}
-
-/* =========================================================
-   MODALS
-========================================================= */
-function closeModal(){document.getElementById("bikeModal").style.display="none";}
-window.addEventListener("click",event=>{
-    const bikeModal=document.getElementById("bikeModal");
-    const authModal=document.getElementById("authModal");
-    const messagesModal=document.getElementById("messagesModal");
-    if(event.target===bikeModal)closeModal();
-    if(event.target===authModal)closeAuth();
-    if(event.target===messagesModal)closeMessages();
-});
-
-/* =========================================================
-   STARTUP
-========================================================= */
-populateBrandOptions();
-populateStateSelect("listingState",false);
-populateStateSelect("locationStateFilter",true);
-populateBrowseCities();
-
-db.auth.onAuthStateChange(async()=>{
-    /* Do not call heavy Supabase methods directly inside the auth callback. */
-    setTimeout(onAuthChanged,0);
-});
-
-onAuthChanged();
-</script>
-
+  </script>
 </body>
 </html>
